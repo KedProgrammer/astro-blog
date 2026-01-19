@@ -15,6 +15,7 @@ const blogCollection = defineCollection({
       // Relación
       author: reference('author'),
       tags: z.array(z.string()),
+      isDraft: z.boolean().default(false),
     }),
 });
 
@@ -25,11 +26,16 @@ const authorCollection = defineCollection({
     z.object({
       avatar: image(),
       name: z.string(),
+      twitter: z.string(),
+      linkedIn: z.string(),
+      github: z.string(),
+      bio: z.string(),
+      subtitle: z.string()
     }),
 });
 
 
 export const collections = {
-  blog: blogCollection
+  blog: blogCollection,
   author: authorCollection
 };

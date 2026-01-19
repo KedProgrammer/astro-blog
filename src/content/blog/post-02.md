@@ -1,4 +1,5 @@
 ---
+title: Empezando con Flutterrr
 date: 2024-08-10
 description: Aprende a desarrollar aplicaciones móviles con Flutter y Dart.
 author: john-smith
@@ -10,7 +11,7 @@ tags: [Flutter, Mobile Development, Dart]
 
 Flutter es un kit de herramientas de IU para construir aplicaciones compiladas nativamente para móviles, web y escritorio desde un único código base.
 
-## Instalación de Flutterrrr
+## Instalación de Flutter
 
 Para comenzar a desarrollar con Flutter, primero necesitas instalar el SDK de Flutter en tu sistema. Puedes seguir las instrucciones de instalación en la [documentación oficial de Flutter](https://flutter.dev/docs/get-started/install).
 

@@ -4,6 +4,7 @@ import { getEntry } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import BlogLayout from "src/layouts/BlogLayouts.astro"
 import { Image } from "astro:assets";
+import { Formatter } from "@utils/formatter";
 
  export const getStaticPaths = (async () => {
   const blogPosts = await getCollection('blog');
@@ -20,7 +21,7 @@ import { Image } from "astro:assets";
 const { post } = Astro.props;
 const frontmatter = post.data;
 const { Content, headings } = await post.render();
-console.log(post)
+const author = (await getEntry('author', post.data.author.id)).data;
 
 ---
 
@@ -28,14 +29,22 @@ console.log(post)
 <BlogLayout title={frontmatter.title}>
   <h1 class="text-xs text-gray-500 mb-0">{frontmatter.title}</h1>
 
-  <!-- <div> -->
-  <!--   <Image class="roudned-full" -->
-  <!--          src={author.avatar} -->
-  <!--          alt={author.name} -->
-  <!--          width={50} -->
-  <!--          height={50} -->
-  <!--   /> -->
-  <!-- </div> -->
+  <div class="text-md text-gray-400 mb-0 flex flex-row mt-2">
+    <Image class="rounded-full"
+           src={author.avatar}
+           alt={author.name}
+           width={50}
+           height={50}
+           />
+           <div class="flex flex-col ml-5">
+             <a href=`/blog/${frontmatter.author.id}`>{author.name}</a>
+             <span class="text-xs text-gray-200">
+               {Formatter.formatDate(frontmatter.date)}
+             </span>
+           </div>
+  </div>
+
+
   <h1 class="text-md text-gray-400 mb-0">{frontmatter.author}</h1>
 
   <Image class="object-cover w-full h-[250px] my-5 rounded-md"
@@ -63,3 +72,4 @@ console.log(post)
     <a href="#btn-back">Ir arriba</a>
   </div>
 </BlogLayout>
+
