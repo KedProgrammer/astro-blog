@@ -5,7 +5,6 @@ description: Explorando algunas de las nuevas funciones de ES6 en JavaScript.
 author: jane-doe
 image: 'images/post-01.png'
 tags: [JavaScript1, ES6, Programming]
-layout: ../../layouts/BlogLayouts.astro
 ---
 
 # Explorando Funciones de ES6
